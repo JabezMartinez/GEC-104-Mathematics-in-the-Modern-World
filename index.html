@@ -26,6 +26,7 @@
     </div>
     <ul class="nav-list">
       <li><a href="#basics" data-nav>Basics</a></li>
+      <li><a href="#algebra" data-nav>Algebra</a></li>
       <li><a href="#lessons" data-nav>The four lessons</a></li>
       <li><a href="#finder" data-nav>Which formula?</a></li>
       <li><a href="#exam" data-nav>Solved final exam</a></li>
@@ -112,6 +113,115 @@
           <p>Subtract the margin of error for the lower limit, and add it for the upper limit. The symbol ± means do both.</p>
         </div>
       </div>
+    </section>
+
+    <!-- ALGEBRA -->
+    <section class="panel" id="algebra" data-panel>
+      <h2>Algebra for confidence intervals</h2>
+      <p class="lede">Every problem in this chapter is the same algebra: substitute, follow the order of operations, and sometimes rearrange a formula to solve for a different letter. Master these skills and the formulas stop feeling hard.</p>
+
+      <h3>1. Order of operations</h3>
+      <p>Work in this order: <strong>parentheses, then powers and roots, then multiplication and division (left to right), then addition and subtraction</strong>. A fraction bar and a square-root sign count as parentheses, so finish what is under them first.</p>
+      <div class="formula-box">
+        <p class="formula">54 + 1.96 × (6 ÷ √50)</p>
+      </div>
+      <div class="work">1. Root:            √50 = 7.071
+2. Parentheses:     6 ÷ 7.071 = 0.849
+3. Multiply:        1.96 × 0.849 = 1.664
+4. Add or subtract: 54 − 1.664 = 52.336  and  54 + 1.664 = 55.664</div>
+      <p class="warn">A common mistake: adding 54 + 1.96 first. Multiplication always comes before addition.</p>
+
+      <h3>2. Squares and square roots are opposites</h3>
+      <p>To undo a square, take the square root. To undo a square root, square both sides.</p>
+      <div class="grid-2">
+        <div class="mini">
+          <h4>Square root of a variance</h4>
+          <p class="math">s² = 4.41 → s = √4.41 = 2.1</p>
+          <p>Use this when a problem gives the variance but the formula needs s.</p>
+        </div>
+        <div class="mini">
+          <h4>Square of a number</h4>
+          <p class="math">s = 462 → s² = 462 × 462 = 213,444</p>
+          <p>Use this for the chi-square formula.</p>
+        </div>
+        <div class="mini wide">
+          <h4>Root of a fraction</h4>
+          <p class="math">√(p̂q̂ / n): multiply p̂ × q̂ first, divide by n, <em>then</em> take the root.</p>
+          <p>0.77 × 0.23 = 0.1771, then 0.1771 ÷ 200 = 0.0008855, then √0.0008855 = 0.0298.</p>
+        </div>
+      </div>
+
+      <h3>3. Rearranging a formula: do the same thing to both sides</h3>
+      <p>To get a letter alone, undo the operations around it in the reverse order. Whatever you do to one side, do to the other.</p>
+
+      <h4>Solve E = z·σ/√n for n (the sample size formula)</h4>
+      <div class="work">E = zσ / √n
+E × √n = zσ            multiply both sides by √n
+√n = zσ / E            divide both sides by E
+n = (zσ / E)²          square both sides</div>
+      <p>With z = 2.576, σ = 6.43, E = 1.50: n = (2.576 × 6.43 ÷ 1.50)² = 121.94, so round up to 122.</p>
+
+      <h4>Solve E = z·σ/√n for σ</h4>
+      <div class="work">E = zσ / √n
+E × √n = zσ
+σ = E√n / z</div>
+
+      <h4>Solve p̂ = X/n for X or for n</h4>
+      <div class="work">p̂ = X / n
+X = p̂ × n        (multiply both sides by n)
+n = X / p̂        (then divide both sides by p̂)</div>
+      <p>With p̂ = 0.36 and n = 150: X = 0.36 × 150 = 54.</p>
+
+      <h4>Solve C = 1 − α for α</h4>
+      <div class="work">C = 1 − α
+α = 1 − C
+α/2 = (1 − C) ÷ 2</div>
+      <p>For 94%: α = 1 − 0.94 = 0.06, and α/2 = 0.03.</p>
+
+      <h3>4. Working backward from an interval</h3>
+      <p>An interval is (lower, upper) = (x̄ − E, x̄ + E). The center is the mean, and half the width is the margin of error.</p>
+      <div class="formula-box">
+        <p class="formula">x̄ = (lower + upper) ÷ 2</p>
+        <p class="formula">E = (upper − lower) ÷ 2</p>
+      </div>
+      <p>Take the interval (6.542, 7.658) from Example 2:</p>
+      <div class="work">x̄ = (6.542 + 7.658) ÷ 2 = 14.200 ÷ 2 = 7.1
+E = (7.658 − 6.542) ÷ 2 = 1.116 ÷ 2 = 0.558</div>
+
+      <h3>5. Fractions, decimals, and percents</h3>
+      <div class="table-wrap narrow">
+        <table>
+          <thead><tr><th>Percent to decimal</th><th>Rule</th></tr></thead>
+          <tbody>
+            <tr><td class="math">95% = 0.95</td><td>Divide by 100 (move the decimal two places left)</td></tr>
+            <tr><td class="math">0.12 = 12%</td><td>Multiply by 100 (move two places right)</td></tr>
+            <tr><td class="math">54 ÷ 150 = 0.36</td><td>A fraction is a division: top ÷ bottom</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>In formulas, always use the decimal form: 95% becomes 0.95, so α = 1 − 0.95 = 0.05.</p>
+
+      <h3>6. Rounding rules</h3>
+      <ul class="check-list">
+        <li>Keep at least 4 decimal places during the calculation. Round only the final answer.</li>
+        <li>Report intervals to 2 decimals unless the problem says otherwise.</li>
+        <li>Sample size: always round <strong>up</strong> (121.94 becomes 122, and 96.04 becomes 97).</li>
+        <li>Proportions can be written as a decimal or as a percent. State which one you are using.</li>
+      </ul>
+
+      <h3>7. Solving a simple linear equation</h3>
+      <p>Isolate the letter by undoing addition or subtraction first, then multiplication or division.</p>
+      <div class="work">4x − 9 = 15
+4x = 15 + 9 = 24       add 9 to both sides
+x = 24 ÷ 4 = 6         divide both sides by 4</div>
+
+      <h3>Practice</h3>
+      <p>Type your answer and check it. Use a calculator and keep extra decimals until the end.</p>
+      <div class="toolbar">
+        <strong id="algScore" aria-live="polite">Score: 0 / 12</strong>
+        <button class="btn" id="algReset" type="button">Reset</button>
+      </div>
+      <div id="algebraBox" class="alg-list"></div>
     </section>
 
     <!-- LESSONS -->
