@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GEC 104 Reviewer: Confidence Intervals and Sample Size</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="sidebar">Menu</button>
+  <span class="topbar-title">GEC 104 Reviewer</span>
+  <button class="theme-btn" id="themeBtn" aria-label="Switch color theme">Dark</button>
+</header>
+
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="Sections">
+    <div class="brand">
+      <p class="brand-course">GEC 104 · Mathematics in the Modern World</p>
+      <h1>Chapter 7 Reviewer</h1>
+      <p class="brand-sub">Confidence intervals and sample size</p>
+    </div>
+    <ul class="nav-list">
+      <li><a href="#basics" data-nav>Basics</a></li>
+      <li><a href="#lessons" data-nav>The four lessons</a></li>
+      <li><a href="#finder" data-nav>Which formula?</a></li>
+      <li><a href="#exam" data-nav>Solved final exam</a></li>
+      <li><a href="#quiz" data-nav>Practice quiz</a></li>
+      <li><a href="#calc" data-nav>Calculators</a></li>
+      <li><a href="#cheat" data-nav>Cheat sheet</a></li>
+    </ul>
+    <div class="progress" aria-live="polite">
+      <div class="progress-label"><span>Exam questions reviewed</span><strong id="progressText">0 / 12</strong></div>
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+      <button class="link-btn" id="resetProgress">Reset progress</button>
+    </div>
+  </nav>
+
+  <main class="content" id="main">
+
+    <!-- BASICS -->
+    <section class="panel" id="basics" data-panel>
+      <h2>Basics you need first</h2>
+      <p class="lede">A confidence interval is a range of values where we estimate the true population value is located. For example, 6.5 &lt; μ &lt; 7.5 means we estimate the actual average sleeping time is between 6.5 and 7.5 hours.</p>
+
+      <h3>Symbols</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Symbol</th><th>Meaning</th><th>In plain words</th></tr></thead>
+          <tbody>
+            <tr><td class="math">n</td><td>Sample size</td><td>Number of people or items</td></tr>
+            <tr><td class="math">x̄</td><td>Sample mean</td><td>Average of your sample</td></tr>
+            <tr><td class="math">μ</td><td>Population mean</td><td>The actual average we are estimating</td></tr>
+            <tr><td class="math">σ</td><td>Population SD</td><td>Standard deviation of the population</td></tr>
+            <tr><td class="math">s</td><td>Sample SD</td><td>Standard deviation of the sample</td></tr>
+            <tr><td class="math">p</td><td>Population proportion</td><td>The actual percentage or proportion</td></tr>
+            <tr><td class="math">p̂</td><td>Sample proportion</td><td>Proportion from your sample (X ÷ n)</td></tr>
+            <tr><td class="math">q̂</td><td>Complement</td><td>1 − p̂</td></tr>
+            <tr><td class="math">E</td><td>Margin of error</td><td>How far the estimate can go either way</td></tr>
+            <tr><td class="math">z</td><td>Z-value</td><td>Used when σ is known, and for proportions</td></tr>
+            <tr><td class="math">t</td><td>T-value</td><td>Used when σ is unknown</td></tr>
+            <tr><td class="math">χ²</td><td>Chi-square</td><td>Used for variance and standard deviation</td></tr>
+            <tr><td class="math">df</td><td>Degrees of freedom</td><td>n − 1</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Common z-values to memorize</h3>
+      <div class="table-wrap narrow">
+        <table>
+          <thead><tr><th>Confidence level</th><th>z<sub>α/2</sub></th></tr></thead>
+          <tbody>
+            <tr><td>90%</td><td class="math">1.645</td></tr>
+            <tr><td>94%</td><td class="math">≈ 1.881</td></tr>
+            <tr><td>95%</td><td class="math">1.960</td></tr>
+            <tr><td>98%</td><td class="math">2.326</td></tr>
+            <tr><td>99%</td><td class="math">2.576</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">For t and chi-square values, use the table with the right confidence level and degrees of freedom.</p>
+
+      <h3>Basic operations, with examples</h3>
+      <div class="grid-2">
+        <div class="mini">
+          <h4>Multiplying</h4>
+          <p class="math">19 × 2.56 = 48.64</p>
+          <p>Break it down: 19 × 2 = 38, 19 × 0.56 = 10.64, and 38 + 10.64 = 48.64.</p>
+        </div>
+        <div class="mini">
+          <h4>Dividing</h4>
+          <p class="math">54 ÷ 150 = 0.36</p>
+          <p>Divide the top number by the bottom number.</p>
+        </div>
+        <div class="mini">
+          <h4>Squaring</h4>
+          <p class="math">1.6² = 1.6 × 1.6 = 2.56</p>
+          <p>Multiply a number by itself.</p>
+        </div>
+        <div class="mini">
+          <h4>Square root</h4>
+          <p class="math">√25 = 5, because 5 × 5 = 25</p>
+          <p>√4 = 2, √9 = 3, √16 = 4, √100 = 10.</p>
+        </div>
+        <div class="mini wide">
+          <h4>Lower and upper limits</h4>
+          <p class="math">50 − 3 = 47 &nbsp;and&nbsp; 50 + 3 = 53 &nbsp;→&nbsp; 47 &lt; μ &lt; 53</p>
+          <p>Subtract the margin of error for the lower limit, and add it for the upper limit. The symbol ± means do both.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- LESSONS -->
+    <section class="panel" id="lessons" data-panel>
+      <h2>The four lessons</h2>
+      <p class="lede">Each lesson has one formula. The hard part is picking the right one, so start every problem by asking what the problem gives you and what it asks for.</p>
+
+      <div class="tabs" role="tablist" aria-label="Lessons">
+        <button role="tab" aria-selected="true" aria-controls="l71" id="t71" class="tab is-active">7.1 Mean, σ known</button>
+        <button role="tab" aria-selected="false" aria-controls="l72" id="t72" class="tab">7.2 Mean, σ unknown</button>
+        <button role="tab" aria-selected="false" aria-controls="l73" id="t73" class="tab">7.3 Proportion</button>
+        <button role="tab" aria-selected="false" aria-controls="l74" id="t74" class="tab">7.4 Variance and SD</button>
+      </div>
+
+      <article class="lesson" id="l71" role="tabpanel" aria-labelledby="t71">
+        <h3>Confidence interval for the mean when σ is known <span class="tag">Use Z</span></h3>
+        <p><strong>When:</strong> the problem gives the population standard deviation (σ).</p>
+        <div class="formula-box">
+          <p class="formula">x̄ − z<sub>α/2</sub>(σ/√n) &lt; μ &lt; x̄ + z<sub>α/2</sub>(σ/√n)</p>
+          <p class="formula-alt">Easy to remember: <strong>Mean ± Margin of Error</strong>, where E = z<sub>α/2</sub> × (σ/√n)</p>
+        </div>
+
+        <h4>Example 1: Days to sell a car</h4>
+        <p>A sample of 50 cars had an average selling time of 54 days. The population standard deviation is 6 days. Find the 95% confidence interval.</p>
+        <ol class="steps">
+          <li><strong>Given:</strong> x̄ = 54, σ = 6, n = 50, and 95% confidence means z = 1.96.</li>
+          <li><strong>Formula:</strong> x̄ ± z(σ/√n)</li>
+          <li><strong>Substitute:</strong> 54 ± 1.96(6/√50)</li>
+          <li><strong>Solve:</strong> √50 = 7.071, then 6 ÷ 7.071 = 0.849, then 1.96 × 0.849 = 1.664. This is the margin of error.</li>
+          <li><strong>Limits:</strong> lower = 54 − 1.664 = 52.336 and upper = 54 + 1.664 = 55.664.</li>
+        </ol>
+        <p class="final">Final answer: 52.336 – 55.664. We are 95% confident that the true average selling time is between 52.336 and 55.664 days.</p>
+
+        <h4>Minimum sample size for a mean</h4>
+        <p>When the question asks how many should be sampled:</p>
+        <div class="formula-box"><p class="formula">n = (z·σ / E)²</p></div>
+        <p>If the answer has a decimal, <strong>always round up</strong>. Example with z = 1.96, σ = 10, E = 2: 1.96 × 10 = 19.6, then 19.6 ÷ 2 = 9.8, then 9.8² = 96.04.</p>
+        <p class="final">n = 97. You need at least 97 samples.</p>
+      </article>
+
+      <article class="lesson" id="l72" role="tabpanel" aria-labelledby="t72" hidden>
+        <h3>Confidence interval for the mean when σ is unknown <span class="tag">Use T</span></h3>
+        <p><strong>When:</strong> σ is unknown and the problem gives the sample standard deviation (s). Sigma known means Z. Sigma unknown means T.</p>
+        <div class="formula-box">
+          <p class="formula">x̄ ± t<sub>α/2</sub>(s/√n) &nbsp;&nbsp; with &nbsp;&nbsp; df = n − 1</p>
+        </div>
+        <p>Degrees of freedom means subtract 1 from the sample size. If n = 10, then df = 10 − 1 = 9, and you use row 9 of the t-table.</p>
+
+        <h4>Example 2: Sleeping time</h4>
+        <p>Ten randomly selected people slept an average of 7.1 hours, with a sample SD of 0.78 hour. Find the 95% confidence interval.</p>
+        <ol class="steps">
+          <li><strong>Given:</strong> x̄ = 7.1, s = 0.78, n = 10, 95% confidence.</li>
+          <li><strong>Degrees of freedom:</strong> df = 10 − 1 = 9.</li>
+          <li><strong>T-value:</strong> from the t-table, t = 2.262.</li>
+          <li><strong>Substitute:</strong> 7.1 ± 2.262(0.78/√10)</li>
+          <li><strong>Solve:</strong> √10 = 3.162, then 0.78 ÷ 3.162 = 0.247, then 2.262 × 0.247 = 0.558.</li>
+          <li><strong>Limits:</strong> lower = 7.1 − 0.558 = 6.542 and upper = 7.1 + 0.558 = 7.658.</li>
+        </ol>
+        <p class="final">Final answer: 6.542 – 7.658. We are 95% confident that the true average sleeping time is between 6.542 and 7.658 hours.</p>
+        <p class="note">The t-distribution is bell-shaped and symmetric. It approaches the standard normal distribution as the sample size increases.</p>
+      </article>
+
+      <article class="lesson" id="l73" role="tabpanel" aria-labelledby="t73" hidden>
+        <h3>Confidence interval for a proportion <span class="tag">Use Z</span></h3>
+        <p><strong>When:</strong> the question asks about a percentage of people, the number who agree or prefer something, or the number who have a trait. For example, the percentage of students who passed.</p>
+        <p>p̂ is the share of people who have the characteristic. q̂ is the share who do not.</p>
+        <div class="formula-box">
+          <p class="formula">p̂ = X/n &nbsp;&nbsp;&nbsp; q̂ = 1 − p̂</p>
+          <p class="formula">p̂ ± z<sub>α/2</sub>√(p̂q̂ / n)</p>
+        </div>
+        <p><strong>Condition to check first:</strong> np̂ ≥ 5 <em>and</em> nq̂ ≥ 5.</p>
+
+        <h4>Example 3: Male nurses</h4>
+        <p>A sample of 500 nursing applications included 60 from men. Find the 90% confidence interval for the true proportion of men.</p>
+        <ol class="steps">
+          <li><strong>Given:</strong> X = 60, n = 500, 90% confidence, z = 1.645 (the lecture rounds it to 1.65).</li>
+          <li><strong>p̂:</strong> 60 ÷ 500 = 0.12</li>
+          <li><strong>q̂:</strong> 1 − 0.12 = 0.88</li>
+          <li><strong>Substitute:</strong> 0.12 ± 1.65√((0.12)(0.88)/500)</li>
+          <li><strong>Solve:</strong> 0.12 × 0.88 = 0.1056, then 0.1056 ÷ 500 = 0.0002112, then √0.0002112 = 0.01453, then 1.65 × 0.01453 = 0.024.</li>
+          <li><strong>Limits:</strong> lower = 0.12 − 0.024 = 0.096 and upper = 0.12 + 0.024 = 0.144.</li>
+        </ol>
+        <p class="final">Final answer: 0.096 – 0.144, or 9.6% – 14.4%. We are 90% confident that the true proportion of men who applied is between 9.6% and 14.4%.</p>
+
+        <h4>Finding only p̂ and q̂</h4>
+        <p>A survey of 150 households found 54 with central air conditioning. p̂ = 54/150 = 0.36 (36%) and q̂ = 1 − 0.36 = 0.64 (64%).</p>
+      </article>
+
+      <article class="lesson" id="l74" role="tabpanel" aria-labelledby="t74" hidden>
+        <h3>Confidence interval for variance and standard deviation <span class="tag">Use χ²</span></h3>
+        <p><strong>When:</strong> the question asks for the variance, the population standard deviation, or the consistency of the data.</p>
+        <div class="table-wrap narrow">
+          <table>
+            <thead><tr><th>Asked in the problem</th><th>What to calculate</th></tr></thead>
+            <tbody>
+              <tr><td>Variance</td><td class="math">σ²</td></tr>
+              <tr><td>Standard deviation</td><td class="math">σ</td></tr>
+              <tr><td>Both</td><td>Variance first, then square root both limits</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Chi-square cannot be negative, it is skewed to the right, and it uses df = n − 1.</p>
+        <div class="formula-box">
+          <p class="formula">(n − 1)s² / χ²<sub>right</sub> &lt; σ² &lt; (n − 1)s² / χ²<sub>left</sub></p>
+          <p class="formula-alt">For standard deviation, take the square root of <strong>both</strong> limits.</p>
+        </div>
+        <p class="warn">The larger chi-square value (right) goes in the denominator of the <strong>lower</strong> limit. The smaller value (left) goes in the denominator of the upper limit.</p>
+
+        <h4>Example 4: Nicotine content</h4>
+        <p>A sample of 20 cigarettes has a standard deviation of 1.6 mg. Find the 95% confidence interval for the variance and the standard deviation.</p>
+        <ol class="steps">
+          <li><strong>Given:</strong> n = 20, s = 1.6, 95% confidence.</li>
+          <li><strong>Degrees of freedom:</strong> 20 − 1 = 19.</li>
+          <li><strong>Chi-square values (Table G, df = 19):</strong> χ²<sub>right</sub> = 32.852 and χ²<sub>left</sub> = 8.907.</li>
+          <li><strong>Numerator:</strong> 19 × 1.6² = 19 × 2.56 = 48.64.</li>
+          <li><strong>Limits:</strong> lower = 48.64 ÷ 32.852 = 1.5 and upper = 48.64 ÷ 8.907 = 5.5.</li>
+          <li><strong>Standard deviation:</strong> √1.5 = 1.2 and √5.5 = 2.3.</li>
+        </ol>
+        <p class="final">Variance: 1.5 &lt; σ² &lt; 5.5. Standard deviation: 1.2 &lt; σ &lt; 2.3.</p>
+      </article>
+    </section>
+
+    <!-- FINDER -->
+    <section class="panel" id="finder" data-panel>
+      <h2>Which formula do I use?</h2>
+      <p class="lede">Many mistakes come from picking the wrong formula. Choose what the problem gives or asks for.</p>
+      <div class="finder">
+        <div class="finder-options" id="finderOptions" role="radiogroup" aria-label="What the problem gives or asks for"></div>
+        <div class="finder-result" id="finderResult" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- EXAM -->
+    <section class="panel" id="exam" data-panel>
+      <h2>Solved final exam</h2>
+      <p class="lede">All 12 questions with full working. Try each one yourself before you reveal the solution.</p>
+      <div class="toolbar">
+        <button class="btn" id="expandAll">Expand all</button>
+        <button class="btn" id="collapseAll">Collapse all</button>
+        <label class="check"><input type="checkbox" id="hideSolutions"> Practice mode: hide solutions until I reveal them</label>
+      </div>
+      <div id="examList"></div>
+      <div class="rounding">Small differences in the last decimal place can happen because of rounding or table precision.</div>
+    </section>
+
+    <!-- QUIZ -->
+    <section class="panel" id="quiz" data-panel>
+      <h2>Practice quiz</h2>
+      <p class="lede">Twelve questions on formulas and procedures. Answer first, then read the explanation.</p>
+      <div id="quizBox" class="quiz"></div>
+    </section>
+
+    <!-- CALC -->
+    <section class="panel" id="calc" data-panel>
+      <h2>Calculators</h2>
+      <p class="lede">Check your own work. z-values are computed for you. For t and chi-square, type the value you read from the table.</p>
+      <div class="tabs" role="tablist" aria-label="Calculators">
+        <button class="tab is-active" role="tab" aria-selected="true" data-calc="z">Mean (Z)</button>
+        <button class="tab" role="tab" aria-selected="false" data-calc="t">Mean (t)</button>
+        <button class="tab" role="tab" aria-selected="false" data-calc="p">Proportion</button>
+        <button class="tab" role="tab" aria-selected="false" data-calc="n">Sample size</button>
+        <button class="tab" role="tab" aria-selected="false" data-calc="v">Variance and SD</button>
+      </div>
+      <div id="calcBox" class="calc"></div>
+    </section>
+
+    <!-- CHEAT -->
+    <section class="panel" id="cheat" data-panel>
+      <h2>Cheat sheet</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Lesson</th><th>Formula</th><th>Distribution</th></tr></thead>
+          <tbody>
+            <tr><td>7.1 Mean, σ known</td><td class="math">x̄ ± z(σ/√n)</td><td>Z</td></tr>
+            <tr><td>7.2 Mean, σ unknown</td><td class="math">x̄ ± t(s/√n)</td><td>t</td></tr>
+            <tr><td>7.3 Proportion</td><td class="math">p̂ ± z√(p̂q̂/n)</td><td>Z</td></tr>
+            <tr><td>7.4 Variance</td><td class="math">(n−1)s² / χ²</td><td>Chi-square</td></tr>
+            <tr><td>Sample size (mean)</td><td class="math">n = (zσ/E)²</td><td>Z</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3>Remember</h3>
+      <ul class="check-list">
+        <li>Z means σ is known. t means σ is unknown.</li>
+        <li>Chi-square is for variance and standard deviation.</li>
+        <li>Degrees of freedom = n − 1.</li>
+        <li>p̂ = X ÷ n, and q̂ = 1 − p̂.</li>
+        <li>Lower limit: subtract. Upper limit: add.</li>
+        <li>Minimum sample size: round <strong>up</strong>, never to the nearest.</li>
+        <li>For variance intervals, the larger chi-square value goes under the lower limit.</li>
+        <li>For SD intervals, find the variance interval first, then take square roots.</li>
+        <li>If the problem gives a variance (s²), take the square root to get s before using the t formula.</li>
+        <li>Before choosing a formula, name what the problem is asking for.</li>
+      </ul>
+      <p class="note"><strong>Study tip:</strong> do not memorize all the solutions. Learn the four formula types and practice finding the given values. Once you know which formula to use, the solving is much easier.</p>
+    </section>
+
+  </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
