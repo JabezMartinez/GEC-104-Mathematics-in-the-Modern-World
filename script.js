@@ -342,6 +342,69 @@
     updateProgress();
   });
 
+  /* ---------- algebra practice ---------- */
+  const algData = [
+    { q: "Evaluate 54 + 1.96 × (6 ÷ √50).", ans: 55.663, tol: 0.01, sol: "√50 = 7.0711, then 6 ÷ 7.0711 = 0.8485, then 1.96 × 0.8485 = 1.6631, then 54 + 1.6631 = 55.663." },
+    { q: "Evaluate 54 − 1.96 × (6 ÷ √50).", ans: 52.337, tol: 0.01, sol: "Same margin of error, 1.6631. Then 54 − 1.6631 = 52.337." },
+    { q: "Solve 4x − 9 = 15 for x.", ans: 6, tol: 0.001, sol: "Add 9 to both sides: 4x = 24. Divide both sides by 4: x = 6." },
+    { q: "A sample size calculation gives n = (1.96 × 10 ÷ 2)² = 96.04. What sample size do you report?", ans: 97, tol: 0, sol: "Sample sizes are always rounded up, so 96.04 becomes 97." },
+    { q: "A confidence interval is (15.67, 17.53). Find the center x̄.", ans: 16.6, tol: 0.005, sol: "x̄ = (15.67 + 17.53) ÷ 2 = 33.20 ÷ 2 = 16.60." },
+    { q: "For the same interval (15.67, 17.53), find the margin of error E.", ans: 0.93, tol: 0.005, sol: "E = (17.53 − 15.67) ÷ 2 = 1.86 ÷ 2 = 0.93." },
+    { q: "p̂ = X ÷ n. If p̂ = 0.36 and n = 150, find X.", ans: 54, tol: 0.001, sol: "Multiply both sides by n: X = p̂ × n = 0.36 × 150 = 54." },
+    { q: "For a 94% confidence level, find α/2.", ans: 0.03, tol: 0.0001, sol: "α = 1 − 0.94 = 0.06, then α/2 = 0.06 ÷ 2 = 0.03." },
+    { q: "A problem gives a sample variance of 4.41. Find the sample standard deviation s.", ans: 2.1, tol: 0.001, sol: "s = √4.41 = 2.1, because 2.1 × 2.1 = 4.41." },
+    { q: "E = zσ/√n. If E = 0.9276, z = 1.96, and n = 35, solve for σ.", ans: 2.8, tol: 0.01, sol: "σ = E√n ÷ z = 0.9276 × 5.9161 ÷ 1.96 = 5.4878 ÷ 1.96 = 2.80." },
+    { q: "Find (n − 1)s² when n = 20 and s = 1.6.", ans: 48.64, tol: 0.01, sol: "s² = 1.6 × 1.6 = 2.56, and 19 × 2.56 = 48.64." },
+    { q: "Compute √(0.77 × 0.23 ÷ 200).", ans: 0.0298, tol: 0.0002, sol: "0.77 × 0.23 = 0.1771, then 0.1771 ÷ 200 = 0.0008855, then √0.0008855 = 0.0298." }
+  ];
+
+  const algebraBox = $("#algebraBox");
+  const algScore = $("#algScore");
+  let algCorrect = new Set();
+
+  function updateAlgScore() { algScore.textContent = "Score: " + algCorrect.size + " / " + algData.length; }
+
+  function renderAlgebra() {
+    algebraBox.innerHTML = "";
+    algCorrect = new Set();
+    updateAlgScore();
+    algData.forEach((item, i) => {
+      const box = document.createElement("div");
+      box.className = "alg";
+      const id = "alg" + i;
+      box.innerHTML =
+        `<p class="alg-q">${i + 1}. ${item.q}</p>` +
+        `<div class="alg-row"><label class="sr-only" for="${id}" style="position:absolute;left:-9999px">Answer ${i + 1}</label>` +
+        `<input id="${id}" type="text" inputmode="decimal" autocomplete="off" placeholder="Your answer">` +
+        `<button class="btn primary" type="button">Check</button>` +
+        `<button class="btn" type="button">Show solution</button></div>` +
+        `<p class="alg-msg" aria-live="polite"></p>` +
+        `<div class="alg-sol" hidden><div class="work"></div></div>`;
+      const input = $("input", box);
+      const [checkBtn, solBtn] = $$("button", box);
+      const msg = $(".alg-msg", box);
+      const sol = $(".alg-sol", box);
+      $(".work", sol).textContent = item.sol + " Answer: " + item.ans;
+
+      function check() {
+        const val = parseFloat(input.value.replace(",", "."));
+        if (!isFinite(val)) { msg.textContent = "Enter a number."; box.classList.remove("is-right", "is-wrong"); return; }
+        const right = Math.abs(val - item.ans) <= item.tol + 1e-12;
+        box.classList.toggle("is-right", right);
+        box.classList.toggle("is-wrong", !right);
+        msg.textContent = right ? "Correct." : "Not yet. Recheck the order of operations, or show the solution.";
+        if (right) algCorrect.add(i); else algCorrect.delete(i);
+        updateAlgScore();
+      }
+      checkBtn.addEventListener("click", check);
+      input.addEventListener("keydown", (e) => { if (e.key === "Enter") check(); });
+      solBtn.addEventListener("click", () => { sol.hidden = !sol.hidden; solBtn.textContent = sol.hidden ? "Show solution" : "Hide solution"; });
+      algebraBox.appendChild(box);
+    });
+  }
+  $("#algReset").addEventListener("click", renderAlgebra);
+  renderAlgebra();
+
   /* ---------- quiz ---------- */
   const quizData = [
     { q: "What distribution do you use for a mean when the population standard deviation is known?", o: ["Z-distribution", "T-distribution", "Chi-square"], a: 0, e: "Lesson 7.1: when σ is known, use Z." },
