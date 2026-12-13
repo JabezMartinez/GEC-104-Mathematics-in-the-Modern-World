@@ -15,12 +15,17 @@ Built with plain HTML, CSS, and JavaScript. There are no frameworks and no build
   - Rearranging formulas, such as solving E = zσ/√n for n or σ, and p̂ = X/n for X
   - Finding x̄ and E from an interval, plus rounding rules
   - 12 practice problems with instant checking and worked solutions
-- **The four lessons:** formulas, worked examples, and steps for
+- **The four lessons:** formulas, worked examples, steps, and an "In short" summary for
   - 7.1 Mean, σ known (Z)
   - 7.2 Mean, σ unknown (t)
   - 7.3 Proportion (Z)
   - 7.4 Variance and standard deviation (chi-square)
 - **Which formula?:** choose what the problem gives or asks for, and get the matching formula and clues
+- **Identify and solve:** 12 new practice questions, each in four steps
+  - Pick the question type, with a hint if you are wrong
+  - See why it is that type, then the formula
+  - Reveal the full solution and a one-line "In short" summary
+  - Includes a "Spot the type" clue table
 - **Solved final exam:** all 12 questions with full working
   - Practice mode hides solutions until you click "Show solution"
   - Mark questions as reviewed and track your progress in the sidebar
@@ -43,6 +48,7 @@ gec104-reviewer/
 ├── index.html   Page structure and lesson content
 ├── style.css    Layout, themes, and responsive styles
 ├── script.js    Exam data, formula finder, quiz, calculators, progress
+├── formulas/    JPG images of every formula (00 is the combined cheat sheet)
 └── README.md
 ```
 
