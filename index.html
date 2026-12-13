@@ -29,6 +29,7 @@
       <li><a href="#algebra" data-nav>Algebra</a></li>
       <li><a href="#lessons" data-nav>The four lessons</a></li>
       <li><a href="#finder" data-nav>Which formula?</a></li>
+      <li><a href="#practice" data-nav>Identify and solve</a></li>
       <li><a href="#exam" data-nav>Solved final exam</a></li>
       <li><a href="#quiz" data-nav>Practice quiz</a></li>
       <li><a href="#calc" data-nav>Calculators</a></li>
@@ -260,6 +261,8 @@ x = 24 ÷ 4 = 6         divide both sides by 4</div>
         <div class="formula-box"><p class="formula">n = (z·σ / E)²</p></div>
         <p>If the answer has a decimal, <strong>always round up</strong>. Example with z = 1.96, σ = 10, E = 2: 1.96 × 10 = 19.6, then 19.6 ÷ 2 = 9.8, then 9.8² = 96.04.</p>
         <p class="final">n = 97. You need at least 97 samples.</p>
+      
+        <div class="summary"><strong>In short:</strong> σ given means Z. Find z from the confidence level, compute E = z·σ/√n, then subtract and add E. For sample size, n = (zσ/E)² and round up.</div>
       </article>
 
       <article class="lesson" id="l72" role="tabpanel" aria-labelledby="t72" hidden>
@@ -282,6 +285,8 @@ x = 24 ÷ 4 = 6         divide both sides by 4</div>
         </ol>
         <p class="final">Final answer: 6.542 – 7.658. We are 95% confident that the true average sleeping time is between 6.542 and 7.658 hours.</p>
         <p class="note">The t-distribution is bell-shaped and symmetric. It approaches the standard normal distribution as the sample size increases.</p>
+      
+        <div class="summary"><strong>In short:</strong> only s given means t. Use df = n − 1, read t from the table, then x̄ ± t(s/√n). If you are given a variance, take its square root first.</div>
       </article>
 
       <article class="lesson" id="l73" role="tabpanel" aria-labelledby="t73" hidden>
@@ -308,6 +313,8 @@ x = 24 ÷ 4 = 6         divide both sides by 4</div>
 
         <h4>Finding only p̂ and q̂</h4>
         <p>A survey of 150 households found 54 with central air conditioning. p̂ = 54/150 = 0.36 (36%) and q̂ = 1 − 0.36 = 0.64 (64%).</p>
+      
+        <div class="summary"><strong>In short:</strong> a count or percentage means a proportion. p̂ = X/n and q̂ = 1 − p̂, then p̂ ± z√(p̂q̂/n). Check np̂ ≥ 5 and nq̂ ≥ 5 first.</div>
       </article>
 
       <article class="lesson" id="l74" role="tabpanel" aria-labelledby="t74" hidden>
@@ -341,6 +348,8 @@ x = 24 ÷ 4 = 6         divide both sides by 4</div>
           <li><strong>Standard deviation:</strong> √1.5 = 1.2 and √5.5 = 2.3.</li>
         </ol>
         <p class="final">Variance: 1.5 &lt; σ² &lt; 5.5. Standard deviation: 1.2 &lt; σ &lt; 2.3.</p>
+      
+        <div class="summary"><strong>In short:</strong> variance or SD means chi-square. Use df = n − 1, put the larger χ² under the lower limit, and for σ take the square root of both limits.</div>
       </article>
     </section>
 
@@ -352,6 +361,34 @@ x = 24 ÷ 4 = 6         divide both sides by 4</div>
         <div class="finder-options" id="finderOptions" role="radiogroup" aria-label="What the problem gives or asks for"></div>
         <div class="finder-result" id="finderResult" aria-live="polite"></div>
       </div>
+    </section>
+
+    <!-- PRACTICE -->
+    <section class="panel" id="practice" data-panel>
+      <h2>Identify and solve</h2>
+      <p class="lede">For every question, do it in this order: <strong>identify the type, pick the formula, then solve</strong>. Choosing the right type is most of the battle.</p>
+
+      <h3>Spot the type</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Look for this in the question</th><th>Type</th><th>Formula</th></tr></thead>
+          <tbody>
+            <tr><td>A mean, with the <strong>population</strong> SD (σ) given. A population variance also counts: σ = √variance.</td><td>Mean, σ known (Z)</td><td class="math">x̄ ± z(σ/√n)</td></tr>
+            <tr><td>A mean, with only the <strong>sample</strong> SD (s) or sample variance given</td><td>Mean, σ unknown (t)</td><td class="math">x̄ ± t(s/√n)</td></tr>
+            <tr><td>A percentage, or X out of n with a trait</td><td>Proportion (Z)</td><td class="math">p̂ ± z√(p̂q̂/n)</td></tr>
+            <tr><td>Variance or standard deviation of the population</td><td>Variance or SD (χ²)</td><td class="math">(n−1)s²/χ²</td></tr>
+            <tr><td>“How many must be sampled?”</td><td>Sample size</td><td class="math">n = (zσ/E)²</td></tr>
+            <tr><td>“Find z, t or χ²” for a confidence level</td><td>Critical value lookup</td><td class="math">α = 1 − C, df = n − 1</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Practice questions</h3>
+      <div class="toolbar">
+        <strong id="pqScore" aria-live="polite">Identified on the first try: 0 / 12</strong>
+        <button class="btn" id="pqReset" type="button">Reset</button>
+      </div>
+      <div id="pqList" class="pq-list"></div>
     </section>
 
     <!-- EXAM -->
