@@ -342,6 +342,206 @@
     updateProgress();
   });
 
+  /* ---------- identify and solve ---------- */
+  const pqTypes = [
+    { id: "z", label: "Mean, σ known (Z)" },
+    { id: "t", label: "Mean, σ unknown (t)" },
+    { id: "p", label: "Proportion (Z)" },
+    { id: "v", label: "Variance or SD (χ²)" },
+    { id: "n", label: "Sample size" },
+    { id: "crit", label: "Critical value lookup" }
+  ];
+
+  const pqData = [
+    {
+      type: "z",
+      q: "A sample of 40 jeepney drivers earned an average of ₱850 per day. The population standard deviation is ₱120. Find the 95% confidence interval for the true mean daily earnings.",
+      hint: "Look at which standard deviation is given: the population's or the sample's?",
+      clue: "It asks for a mean, and the <strong>population</strong> standard deviation σ is given.",
+      formula: "x̄ ± z<sub>α/2</sub>(σ/√n)",
+      steps: "Given: x̄ = 850, σ = 120, n = 40, z = 1.96\n√40 = 6.3246\nσ/√n = 120 ÷ 6.3246 = 18.9737\nE = 1.96 × 18.9737 = 37.1884\nLower = 850 − 37.1884 = 812.8116\nUpper = 850 + 37.1884 = 887.1884",
+      final: "95% CI ≈ (₱812.81, ₱887.19)",
+      summary: "σ given means Z. Find E, then subtract and add."
+    },
+    {
+      type: "t",
+      q: "Fifteen students reported their weekly study time. The mean was 12.4 hours and the sample standard deviation was 3.1 hours. Find the 95% confidence interval for the true mean.",
+      hint: "The question asks for a mean. What does it tell you about the standard deviation?",
+      clue: "It asks for a mean, but only the <strong>sample</strong> standard deviation s is given.",
+      formula: "x̄ ± t<sub>α/2</sub>(s/√n), &nbsp; df = n − 1",
+      steps: "Given: x̄ = 12.4, s = 3.1, n = 15\ndf = 15 − 1 = 14\nt (95%, df = 14) = 2.145\n√15 = 3.8730\ns/√n = 3.1 ÷ 3.8730 = 0.8004\nE = 2.145 × 0.8004 = 1.7169\nLower = 12.4 − 1.7169 = 10.6831\nUpper = 12.4 + 1.7169 = 14.1169",
+      final: "95% CI ≈ (10.68, 14.12) hours",
+      summary: "Only s given means t. Always find df = n − 1 first."
+    },
+    {
+      type: "p",
+      q: "In a survey of 400 residents, 248 support building a new bridge. Find the 95% confidence interval for the true proportion who support it.",
+      hint: "Is the question about an average, or about how many out of the total?",
+      clue: "It counts how many <strong>out of the total</strong> have a trait (248 of 400).",
+      formula: "p̂ ± z<sub>α/2</sub>√(p̂q̂ / n), &nbsp; p̂ = X/n, &nbsp; q̂ = 1 − p̂",
+      steps: "Given: X = 248, n = 400, z = 1.96\np̂ = 248 ÷ 400 = 0.62\nq̂ = 1 − 0.62 = 0.38\nCheck: np̂ = 248 and nq̂ = 152, both at least 5\np̂q̂ = 0.62 × 0.38 = 0.2356\n0.2356 ÷ 400 = 0.000589\n√0.000589 = 0.02427\nE = 1.96 × 0.02427 = 0.04757\nLower = 0.62 − 0.04757 = 0.5724\nUpper = 0.62 + 0.04757 = 0.6676",
+      final: "95% CI ≈ (0.5724, 0.6676), or 57.24% to 66.76%",
+      summary: "X out of n means proportion. Find p̂ and q̂ before anything else."
+    },
+    {
+      type: "v",
+      q: "A sample of 10 batteries had a standard deviation of 2.4 hours of life. Find the 95% confidence interval for the population variance and standard deviation. Assume the data are normally distributed.",
+      hint: "What quantity are we estimating: a mean, a proportion, or something about the spread?",
+      clue: "It asks for the <strong>variance and standard deviation</strong> of the population.",
+      formula: "(n−1)s² / χ²<sub>right</sub> &lt; σ² &lt; (n−1)s² / χ²<sub>left</sub>",
+      steps: "Given: n = 10, s = 2.4, df = 9\nχ² right = 19.023 and χ² left = 2.700 (df = 9)\ns² = 2.4 × 2.4 = 5.76\n(n − 1)s² = 9 × 5.76 = 51.84\nLower variance = 51.84 ÷ 19.023 = 2.7251\nUpper variance = 51.84 ÷ 2.700 = 19.2000\nLower SD = √2.7251 = 1.65\nUpper SD = √19.2000 = 4.38",
+      final: "Variance ≈ (2.73, 19.20) hours². Standard deviation ≈ (1.65, 4.38) hours.",
+      summary: "Variance or SD means χ². The larger χ² goes under the lower limit."
+    },
+    {
+      type: "n",
+      q: "A researcher wants to estimate the mean waiting time at a clinic. The population standard deviation is 15 minutes. How many patients must be sampled for 99% confidence with a margin of error of 3 minutes?",
+      hint: "Is the question asking for an interval, or for a number of people to sample?",
+      clue: "It asks <strong>how many</strong> must be sampled, and gives σ and the margin of error E.",
+      formula: "n = (z<sub>α/2</sub>·σ / E)²",
+      steps: "Given: σ = 15, E = 3, z = 2.576\nz × σ = 2.576 × 15 = 38.64\n38.64 ÷ 3 = 12.88\n12.88² = 165.89\nRound UP to the next whole number.",
+      final: "n = 166 patients",
+      summary: "“How many?” means sample size. Always round up."
+    },
+    {
+      type: "crit",
+      q: "Find tα/2 for a 98% confidence interval with a sample of n = 25.",
+      hint: "No data to build an interval from. What is the question asking you to find?",
+      clue: "It only asks for a <strong>critical value</strong> from a table. No interval is built.",
+      formula: "df = n − 1, &nbsp; α = 1 − C, &nbsp; α/2 = α ÷ 2",
+      steps: "df = 25 − 1 = 24\n98% confidence: α = 1 − 0.98 = 0.02\nα/2 = 0.02 ÷ 2 = 0.01\nRead the t-table at df = 24 and α/2 = 0.01.",
+      final: "tα/2 ≈ 2.492",
+      summary: "Find df and α/2, then read the table. No other math is needed."
+    },
+    {
+      type: "z",
+      q: "A population has a variance of 64. A sample of 36 has a mean of 72. Find the 90% confidence interval for the population mean.",
+      hint: "Is the variance from the population or from a sample? A variance can be turned into a standard deviation.",
+      clue: "The <strong>population</strong> variance is given, so σ = √64 = 8 is known.",
+      formula: "x̄ ± z<sub>α/2</sub>(σ/√n)",
+      steps: "σ = √64 = 8, n = 36, x̄ = 72, z (90%) = 1.645\nσ/√n = 8 ÷ √36 = 8 ÷ 6 = 1.3333\nE = 1.645 × 1.3333 = 2.1933\nLower = 72 − 2.1933 = 69.8067\nUpper = 72 + 2.1933 = 74.1933",
+      final: "90% CI ≈ (69.81, 74.19)",
+      summary: "A population variance still gives you σ. Take the square root, then use Z."
+    },
+    {
+      type: "p",
+      q: "Of 90 voters surveyed, 63 prefer Candidate A. Find p̂ and q̂.",
+      hint: "Look at the symbols the question asks you to find.",
+      clue: "p̂ and q̂ are the <strong>sample proportion</strong> and its complement.",
+      formula: "p̂ = X / n, &nbsp;&nbsp; q̂ = 1 − p̂",
+      steps: "X = 63, n = 90\np̂ = 63 ÷ 90 = 0.70\nq̂ = 1 − 0.70 = 0.30",
+      final: "p̂ = 0.70 and q̂ = 0.30",
+      summary: "p̂ is the share with the trait. q̂ is the share without it."
+    },
+    {
+      type: "t",
+      q: "A sample of 20 laptops had a mean battery life of 45.2 hours and a <strong>sample variance</strong> of 36. Find the 95% confidence interval for the mean battery life.",
+      hint: "Notice the word “sample” next to variance. What does that tell you about σ?",
+      clue: "It asks for a mean, and only a <strong>sample</strong> variance is given, so σ is unknown.",
+      formula: "x̄ ± t<sub>α/2</sub>(s/√n), &nbsp; s = √(sample variance)",
+      steps: "s = √36 = 6, n = 20, df = 20 − 1 = 19, t = 2.093\n√20 = 4.4721\ns/√n = 6 ÷ 4.4721 = 1.3416\nE = 2.093 × 1.3416 = 2.8081\nLower = 45.2 − 2.8081 = 42.3919\nUpper = 45.2 + 2.8081 = 48.0081",
+      final: "95% CI ≈ (42.39, 48.01) hours",
+      summary: "A sample variance means t. Take its square root to get s first."
+    },
+    {
+      type: "v",
+      q: "A sample of 25 exam scores has a standard deviation of 3.5. Find the 90% confidence interval for the population standard deviation. Assume the scores are normally distributed.",
+      hint: "The question asks about the spread of the population, not its center.",
+      clue: "It asks for the population <strong>standard deviation</strong>.",
+      formula: "√[(n−1)s² / χ²<sub>right</sub>] &lt; σ &lt; √[(n−1)s² / χ²<sub>left</sub>]",
+      steps: "n = 25, df = 24, α = 0.10\nχ² right = 36.415 and χ² left = 13.848\ns² = 3.5² = 12.25\n(n − 1)s² = 24 × 12.25 = 294\nLower variance = 294 ÷ 36.415 = 8.074\nUpper variance = 294 ÷ 13.848 = 21.231\nLower SD = √8.074 = 2.84\nUpper SD = √21.231 = 4.61",
+      final: "90% CI for σ ≈ (2.84, 4.61)",
+      summary: "For SD, find the variance interval first, then take the square root of both limits."
+    },
+    {
+      type: "n",
+      q: "How many measurements are needed to estimate a mean to within 0.5 units with 95% confidence if the population standard deviation is 4.5?",
+      hint: "Is the answer an interval, or a count of measurements?",
+      clue: "It asks <strong>how many</strong> measurements are needed, with σ and E given.",
+      formula: "n = (z<sub>α/2</sub>·σ / E)²",
+      steps: "Given: σ = 4.5, E = 0.5, z = 1.96\nz × σ = 1.96 × 4.5 = 8.82\n8.82 ÷ 0.5 = 17.64\n17.64² = 311.17\nRound UP.",
+      final: "n = 312 measurements",
+      summary: "Even 311.01 rounds up to 312. Never round a sample size down."
+    },
+    {
+      type: "p",
+      q: "In a sample of 50 items, 3 were defective. A student wants a 95% confidence interval for the proportion defective using p̂ ± z√(p̂q̂/n). Is that formula appropriate?",
+      hint: "Which type of interval is the student already using?",
+      clue: "It is about the <strong>proportion</strong> defective (3 out of 50), so check the proportion conditions.",
+      formula: "Condition: np̂ ≥ 5 &nbsp; and &nbsp; nq̂ ≥ 5",
+      steps: "X = 3, n = 50\np̂ = 3 ÷ 50 = 0.06\nq̂ = 1 − 0.06 = 0.94\nnp̂ = 50 × 0.06 = 3\nnq̂ = 50 × 0.94 = 47\nnp̂ = 3 is less than 5, so the condition fails.",
+      final: "No. The formula is not appropriate because np̂ = 3 is less than 5.",
+      summary: "Before any proportion interval, check np̂ ≥ 5 and nq̂ ≥ 5."
+    }
+  ];
+
+  const pqList = $("#pqList");
+  const pqScore = $("#pqScore");
+  let pqFirstTry = new Set();
+
+  function renderPractice() {
+    pqList.innerHTML = "";
+    pqFirstTry = new Set();
+    pqScore.textContent = "Identified on the first try: 0 / " + pqData.length;
+    pqData.forEach((item, i) => {
+      const card = document.createElement("div");
+      card.className = "pq";
+      const typeLabel = pqTypes.find((t) => t.id === item.type).label;
+      card.innerHTML =
+        `<p class="pq-q"><span class="pq-num">${i + 1}</span>${item.q}</p>` +
+        `<div class="pq-step">Step 1. What kind of question is this?</div>` +
+        `<div class="pq-types" role="group" aria-label="Question ${i + 1} type"></div>` +
+        `<p class="pq-msg" aria-live="polite"></p>` +
+        `<div class="pq-reveal" hidden>` +
+        `<div class="pq-step">Step 2. Why it is this type</div><p>${item.clue}</p>` +
+        `<div class="pq-step">Step 3. The formula</div><div class="formula-box"><p class="formula">${item.formula}</p></div>` +
+        `<button class="btn" type="button">Show solution</button>` +
+        `<div class="pq-solution" hidden>` +
+        `<div class="pq-step">Step 4. Solve</div><div class="work"></div>` +
+        `<p class="final"></p>` +
+        `<div class="summary"><strong>In short:</strong> <span></span></div>` +
+        `</div></div>`;
+      const typesBox = $(".pq-types", card);
+      const msg = $(".pq-msg", card);
+      const reveal = $(".pq-reveal", card);
+      const solveBtn = $("button", reveal);
+      const sol = $(".pq-solution", card);
+      $(".work", sol).textContent = item.steps;
+      $(".final", sol).textContent = item.final;
+      $(".summary span", sol).textContent = item.summary;
+      let wrongTries = 0;
+
+      pqTypes.forEach((t) => {
+        const b = document.createElement("button");
+        b.type = "button"; b.className = "pq-type"; b.textContent = t.label;
+        b.addEventListener("click", () => {
+          if (t.id === item.type) {
+            b.classList.add("is-right");
+            $$(".pq-type", typesBox).forEach((o) => { o.disabled = true; });
+            msg.className = "pq-msg good";
+            msg.textContent = wrongTries === 0 ? "Correct. It is a " + typeLabel.toLowerCase() + " question." : "Right: " + typeLabel + ".";
+            if (wrongTries === 0) pqFirstTry.add(i);
+            pqScore.textContent = "Identified on the first try: " + pqFirstTry.size + " / " + pqData.length;
+            reveal.hidden = false;
+          } else {
+            wrongTries++;
+            b.classList.add("is-wrong"); b.disabled = true;
+            msg.className = "pq-msg bad";
+            msg.textContent = "Not this one. Hint: " + item.hint;
+          }
+        });
+        typesBox.appendChild(b);
+      });
+      solveBtn.addEventListener("click", () => {
+        sol.hidden = !sol.hidden;
+        solveBtn.textContent = sol.hidden ? "Show solution" : "Hide solution";
+      });
+      pqList.appendChild(card);
+    });
+  }
+  $("#pqReset").addEventListener("click", renderPractice);
+  renderPractice();
+
   /* ---------- algebra practice ---------- */
   const algData = [
     { q: "Evaluate 54 + 1.96 × (6 ÷ √50).", ans: 55.663, tol: 0.01, sol: "√50 = 7.0711, then 6 ÷ 7.0711 = 0.8485, then 1.96 × 0.8485 = 1.6631, then 54 + 1.6631 = 55.663." },
