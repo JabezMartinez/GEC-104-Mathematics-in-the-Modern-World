@@ -10,6 +10,11 @@ Built with plain HTML, CSS, and JavaScript. There are no frameworks and no build
 ## Features
 
 - **Basics:** symbols table, common z-values, and the basic operations with examples
+- **Algebra:** the algebra behind every formula
+  - Order of operations, squares and square roots, and percent/decimal conversion
+  - Rearranging formulas, such as solving E = zσ/√n for n or σ, and p̂ = X/n for X
+  - Finding x̄ and E from an interval, plus rounding rules
+  - 12 practice problems with instant checking and worked solutions
 - **The four lessons:** formulas, worked examples, and steps for
   - 7.1 Mean, σ known (Z)
   - 7.2 Mean, σ unknown (t)
