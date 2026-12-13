@@ -295,3 +295,16 @@ tr:last-child td { border-bottom: 0; }
   .practice .solution { display: block !important; }
   body { background: #fff; color: #000; }
 }
+
+/* ---------- algebra practice ---------- */
+.alg-list { display: grid; gap: 1rem; max-width: 46rem; }
+.alg { background: var(--sheet); border: 2px solid var(--ink); border-left-width: 8px; padding: 0.9rem 1.1rem; }
+.alg.is-right { border-left-color: var(--ok); }
+.alg.is-wrong { border-left-color: var(--bad); }
+.alg-q { margin: 0 0 0.6rem; font-weight: 600; }
+.alg-row { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; }
+.alg-row input { width: 9rem; font: 1.05rem var(--font-body); color: var(--ink); background: var(--paper); border: 2px solid var(--ink); padding: 0.45rem 0.6rem; }
+.alg-msg { margin: 0.6rem 0 0; font-weight: 600; }
+.alg.is-right .alg-msg { color: var(--ok); }
+.alg.is-wrong .alg-msg { color: var(--bad); }
+.alg-sol { margin-top: 0.6rem; }
